@@ -1,110 +1,75 @@
-# Coffee Bot
+# Bachelorproef – Privacyvriendelijke moderatie bij Coffee Bot
 
-![MIT License](https://img.shields.io/badge/license-MIT-green)
-![Built with discord.py](https://img.shields.io/badge/built%20with-discord.py-5865F2?logo=discord&logoColor=white)
-![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
-![Bot Online](https://img.shields.io/badge/bot-online-brightgreen)
+**Student:** Samat Serhat  
+**Opleiding:** Professionele bachelor Toegepaste Informatica – HOGENT  
+**Academiejaar:** 2026–2027  
+**Onderwerp:** Dataminimalisatie in moderatielogs en gecontroleerde toegang tot berichtinhoud.
 
-Easily handle reports in your Discord server using context menus and text input modals. Featuring advanced audit logs showing who did what.
+## Onderzoekscontext
 
-Coffee Bot is an open source, verified Discord bot built for moderation teams that want robust reporting tools.
+Dit project maakt deel uit van mijn bachelorproef aan HOGENT. Als uitgangspunt gebruik ik Coffee Bot, een bestaande open-source Discord-moderatiebot geschreven in Python.
 
-### 🔗 [Invite Coffee Bot](https://discord.com/oauth2/authorize?client_id=950765718209720360&permissions=8&scope=bot%20applications.commands)
-(Coffee Bot is currently offline as of Dec 2026 due to hosting changes.)
+Originele repository: https://github.com/Coookei/Coffee-Bot
 
-## Table of Contents
+## Probleemstelling
 
-- [Features](#features)
-- [Quick Start](#quick-start)
-- [Commands](#commands)
-- [Reporting Workflow](#reporting-workflow)
-  - [Report a Message via Context Menu](#report-a-message-via-context-menu)
-  - [Report a User via Context Menu](#report-a-user-via-context-menu)
-  - [Report a User via Slash Command](#report-a-user-via-slash-command)
-  - [Manage Report State](#manage-report-state)
-- [Logging Coverage](#logging-coverage)
-  - [Message Delete Logs](#message-delete-logs)
-  - [Role Update Logs](#role-update-logs)
-- [About Command](#about-command)
-- [Support](#support)
+Coffee Bot beschikt over verschillende automatische filters, waaronder een chatfilter, invitefilter en linkfilter.
 
-## Features
+Bij bepaalde moderatiegebeurtenissen stuurt de bot momenteel de volledige berichtinhoud door naar ingestelde moderatielogkanalen. Daardoor kan meer informatie zichtbaar worden voor moderatoren dan noodzakelijk is voor een eerste beoordeling.
 
-- Reporting: use Discord context menus to submit message or user reports with detailed reasons for staff.
-- Moderation filters included: configure invite, link, and chat filters with dedicated logging channels for quick follow-up.
-- Transparent logging: capture message edits and deletions with attribution so you always know who deleted what, including bulk delete breakdowns.
-- Member oversight: track nickname updates, timeouts, and role changes, and view the list of members attached to a role before it is deleted.
-- Built-in audit: staff can mark reports as `Actioned` or `False Positive`, keeping the entire team up to date.
+## Doelstelling
 
-## Quick Start
+Het doel is om de moderatielogs privacyvriendelijker te maken door standaard enkel noodzakelijke gebeurtenisgegevens te tonen.
 
-1. Invite Coffee Bot to your server using the link above.
-2. Ensure moderators have the `Manage Server` permission and members can `Use Application Commands`.
-3. Run `/settings` to configure reporting, filters, and logging - navigate between categories with the dropdown menu.
-4. Optional: designate log channels so Coffee Bot can archive moderation activity for future reference.
+De volledige berichtinhoud moet afzonderlijk en tijdelijk beschikbaar blijven voor bevoegde moderatoren wanneer die informatie nodig is voor de opvolging van een incident.
 
-![Screenshot of the Coffee Bot settings configuration interface](public/screenshots/settings.png)
-_Configure Coffee Bot via the `/settings` command and switch between categories._
+Daarbij worden onder andere de volgende mechanismen onderzocht:
+- Dataminimalisatie in standaardlogs.
+- Tijdelijke opslag van relevante berichtinhoud.
+- Toegangscontrole voor moderators.
+- Registratie van informatieaanvragen.
+- Automatische verwijdering na een ingestelde bewaartermijn.
 
-## Commands
+## Onderzoeksvraag
 
-| Command        | Type         | Description                                            |
-| -------------- | ------------ | ------------------------------------------------------ |
-| Report User    | Context menu | Report a user with a reason prompt.                    |
-| Report Message | Context menu | Report a message and capture context for staff review. |
-| Reset Report   | Context menu | Reset the state of an existing report.                 |
-| `/report`      | Slash        | Report a user with an optional image attachment.       |
-| `/about`       | Slash        | Show bot statistics and recent commit history.         |
-| `/help`        | Slash        | Display a list of available commands.                  |
-| `/vote`        | Slash        | View voting information and related statistics.        |
-| `/settings`    | Slash        | Configure reporting, filters, and log destinations.    |
+In welke mate kan Coffee Bot zo worden aangepast dat de volledige berichtinhoud bij automatische filtergebeurtenissen niet langer standaard in moderatielogs verschijnt, maar tijdelijk en gecontroleerd beschikbaar blijft voor bevoegde moderatoren, zonder de correcte werking van de filters en de bruikbaarheid voor incidentopvolging te verminderen?
 
-![Screenshot of the Coffee Bot help command overview embed](public/screenshots/help.png)
-_The `/help` command shows available Coffee Bot commands and descriptions._
+## Onderzoeksafbakening
 
-## Reporting Workflow
+Het onderzoek richt zich op:
+- De automatische chatfilter.
+- De invitefilter.
+- De linkfilter.
+- De moderatielogs die door deze filters worden aangemaakt.
 
-### Report a Message via Context Menu
+Andere functionaliteiten van Coffee Bot vallen buiten de centrale scope.
 
-1. Right-click the message, open `Apps`, and choose **Report Message**.
-2. Provide a reason in the modal and submit the report.
-3. Review your submission in the confirmation view; staff receive the full context immediately.
+## Evaluatie
 
-### Report a User via Context Menu
+De originele en aangepaste versie worden in een afgesloten Discord-testomgeving vergeleken met dezelfde synthetische testberichten.
 
-1. Right-click the user, open `Apps`, and choose **Report User**.
-2. Supply a reason for the report using the modal input.
-3. Confirm the report and allow staff to review the details in their dedicated channel.
+De evaluatie houdt rekening met:
+- Hoeveel berichtinhoud uit de standaardlogs verdwijnt.
+- De correctheid van de automatische filters.
+- De werking van de toegangscontrole.
+- De registratie en verwijdering van tijdelijke gegevens.
+- De bruikbaarheid voor moderatoren.
+- De verwerkingstijd van de aangepaste bot.
 
-### Report a User via Slash Command
+## Technologieën
 
-1. Run `/report`, select the member you want to report, and optionally attach an image for additional evidence.
-2. Describe the incident in the reason field and submit.
-3. Coffee Bot shares the report with your staff so they can take action.
+- Python
+- discord.py
+- Discord API
+- Git en GitHub
+- PostgreSQL (bestaande database van Coffee Bot)
 
-### Manage Report State
+## Status
 
-- Use the green **Actioned** button when a report has been handled.
-- Mark inaccurate submissions as **False Positive** to close the loop with your team.
-- Moderators with `Manage Server` can reset a report via the **Reset Report** context menu command.
+Dit project bevindt zich in de onderzoeks- en ontwikkelfase. De voorgestelde privacyvriendelijke aanpassingen worden tijdens de bachelorproef ontworpen, geïmplementeerd en geëvalueerd.
 
-## Logging Coverage
+## Oorspronkelijk project en licentie
 
-### Message Delete Logs
+Dit project is gebaseerd op Coffee Bot van Coookei.
 
-- Receive confirmation when Coffee Bot or a staff member deletes a message.
-- Track every message removed during bulk actions so nothing goes missing silently.
-
-### Role Update Logs
-
-- Get notified when members gain or lose roles, including who made the change.
-- If a role is deleted, Coffee Bot lists every member who previously had it - perfect for rebuilding access quickly.
-
-## About Command
-
-The `/about` command highlights key statistics, version details, and recent commit information so you always know what is running in your server.
-
-## Support
-
-- Slash and context menu commands require the `Use Application Commands` permission.
-- Found an issue or have feedback? Open a discussion or issue in this repository.
+De oorspronkelijke MIT-licentie blijft behouden. De oorspronkelijke documentatie is terug te vinden in `docs/README-upstream.md`.
