@@ -10,6 +10,7 @@ Easily handle reports in your Discord server using context menus and text input 
 Coffee Bot is an open source, verified Discord bot built for moderation teams that want robust reporting tools.
 
 ### 🔗 [Invite Coffee Bot](https://discord.com/oauth2/authorize?client_id=950765718209720360&permissions=8&scope=bot%20applications.commands)
+(Coffee Bot is currently offline as of Dec 2026 due to hosting changes.)
 
 ## Table of Contents
 
