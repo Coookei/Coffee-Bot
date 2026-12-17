@@ -3,7 +3,6 @@
 ![MIT License](https://img.shields.io/badge/license-MIT-green)
 ![Built with discord.py](https://img.shields.io/badge/built%20with-discord.py-5865F2?logo=discord&logoColor=white)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
-![Bot Online](https://img.shields.io/badge/bot-online-brightgreen)
 
 Easily handle reports in your Discord server using context menus and text input modals. Featuring advanced audit logs showing who did what.
 
